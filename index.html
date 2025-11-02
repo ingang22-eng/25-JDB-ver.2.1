@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 잠대버 회장배-The Last War</title>
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Noto Sans KR & Inter 폰트 --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Noto Sans KR 폰트를 기본으로 사용 */
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            /* 아름다운 가을 골프장 배경 */
+            background-image: url('https://images.pexels.com/photos/164287/pexels-photo-164287.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        /* 콘텐츠를 담을 페이지 카드 스타일 (반투명) */
+        .page-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem; /* 24px */
+        }
+        /* 메뉴 버튼 기본 스타일 (파스텔 톤) */
+        .menu-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100px;
+            font-size: 1.125rem; /* 18px */
+            font-weight: 700;
+            /* 텍스트 색상을 어둡게 하여 가독성 확보 */
+            color: #333;
+            border-radius: 0.75rem; /* 12px */
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.2s ease-in-out;
+            text-align: center;
+            padding: 1rem;
+        }
+        /* 3열 그리드일 때 버튼 높이를 90px로 살짝 줄여서 한 화면에 잘 보이도록 함 */
+        @media (min-width: 640px) { /* sm: breakpoint */
+            .grid-cols-3 .menu-button {
+                height: 90px;
+                font-size: 1rem; /* 16px */
+            }
+        }
+        .menu-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- 전체 래퍼 (배경이 잘 보이도록 어두운 오버레이 추가) --><div class="min-h-screen w-full flex items-center justify-center p-4 bg-black/30">
+
+        <div class="max-w-2xl w-full">
+
+            <!-- ====================================================== --><!-- 1. 홈 메뉴 (기본으로 보임) --><!-- ====================================================== --><div id="home-menu" class="w-full">
+                <!-- 메인 카드 --><div class="page-card text-center">
+                    <h1 class="text-3xl sm:text-4xl font-black text-green-800 mb-2">
+                        2025 잠대버 회장배-The Last War
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl font-semibold text-green-600 mb-8">
+                        2025.11.14 솔라고CC
+                    </h2>
+
+                    <!-- 메뉴 버튼 그리드 (3x3으로 변경) --><div class="grid grid-cols-3 gap-4">
+                        
+                        <!-- 회장배 일정 (새 메뉴) --><button onclick="showPage('page-schedule')" class="menu-button bg-cyan-200 hover:bg-cyan-300 text-cyan-800">
+                            회장배 일정
+                        </button>
+                        
+                        <!-- 차량 탑승 장소 (파스텔 블루) --><button onclick="showPage('page-bus')" class="menu-button bg-sky-200 hover:bg-sky-300 text-sky-800">
+                            차량 탑승 장소
+                        </button>
+
+                        <!-- 조편성 오전 (버튼으로 변경) --><button onclick="showPage('page-morning')" class="menu-button bg-emerald-200 hover:bg-emerald-300 text-emerald-800">
+                            조편성 오전
+                        </button>
+
+                        <!-- 조편성 오후 (버튼으로 변경) --><button onclick="showPage('page-afternoon')" class="menu-button bg-amber-200 hover:bg-amber-300 text-amber-800">
+                            조편성 오후
+                        </button>
+
+                        <!-- 라이브 스코어 (파스텔 퍼플) --><button onclick="showPage('page-score')" class="menu-button bg-violet-200 hover:bg-violet-300 text-violet-800">
+                            라이브 스코어
+                        </button>
+
+                        <!-- 스타크래프트 - 대디 워 (링크로 변경) --><a href="https://naver.me/FbqZWfTf" target="_blank" rel="noopener noreferrer" class="menu-button bg-rose-200 hover:bg-rose-300 text-rose-800">
+                            Star Craft - Dady War
+                        </a>
+
+                        <!-- 협찬품 소개 (파스텔 오렌지) --><button onclick="showPage('page-sponsors')" class="menu-button bg-orange-200 hover:bg-orange-300 text-orange-800">
+                            협찬품 소개
+                        </button>
+
+                        <!-- 운영진 연락처 (새 메뉴) --><button onclick="showPage('page-contacts')" class="menu-button bg-lime-200 hover:bg-lime-300 text-lime-800">
+                            📞 운영진 연락처
+                        </button>
+
+                        <!-- 코스 소개 (col-span-2 제거) --><a href="https://smartscore.kr/short/?1719b7dd2" target="_blank" rel="noopener noreferrer" class="menu-button bg-pink-200 hover:bg-pink-300 text-pink-800">
+                            솔라고CC 코스 소개
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====================================================== --><!-- 2. 회장배 일정 페이지 (내용 업데이트) --><!-- ====================================================== --><div id="page-schedule" class="page-card w-full hidden page-content">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">회장배 일정</h2>
+                
+                <!-- 일정 목록 (스크롤 가능) -->
+                <div class="max-h-[60vh] overflow-y-auto text-left space-y-3">
+                    <style>
+                        /* 각 일정 항목 스타일 */
+                        .timeline-item {
+                            padding: 0.75rem 1rem; /* 12px 16px */
+                            border-left: 4px solid #4ade80; /* border-green-400 */
+                            background-color: #f9fafb; /* bg-gray-50 */
+                            border-radius: 0.375rem; /* rounded-md */
+                            position: relative;
+                        }
+                        /* 단계 번호 동그라미 */
+                        .timeline-item::before {
+                            content: attr(data-step);
+                            position: absolute;
+                            left: -14px; /* (24-4)/2 + 4 */
+                            top: 50%;
+                            transform: translateY(-50%);
+                            background-color: #4ade80; /* bg-green-400 */
+                            color: white;
+                            width: 24px;
+                            height: 24px;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            font-weight: 700;
+                            font-size: 0.875rem; /* 14px */
+                        }
+                        .timeline-item-content {
+                            margin-left: 1.25rem; /* 20px */
+                        }
+                        /* 일정 제목 */
+                        .timeline-item-title {
+                            font-weight: 700;
+                            font-size: 1.125rem; /* 18px */
+                            color: #1e3a8a; /* text-blue-900 */
+                        }
+                        /* 일정 설명 */
+                        .timeline-item-desc {
+                            font-size: 0.95rem; /* 15px */
+                            color: #374151; /* text-gray-700 */
+                            margin-top: 4px;
+                        }
+                        /* 주의!! 강조 박스 */
+                        .timeline-item-warn {
+                            background-color: #fffbeb; /* bg-yellow-50 */
+                            color: #b45309; /* text-yellow-800 */
+                            padding: 0.5rem 0.75rem; /* 8px 12px */
+                            border-radius: 0.375rem; /* rounded-md */
+                            border: 1px solid #fde68a; /* border-yellow-200 */
+                            margin-top: 8px;
+                            font-weight: 600;
+                        }
+                    </style>
+                    <div class="space-y-4">
+                        <!-- 1. 출발 -->
+                        <div class="timeline-item" data-step="1">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">오전 4:15 엘스 출발</p>
+                            </div>
+                        </div>
+                        <!-- 2. 아침 식사 -->
+                        <div class="timeline-item" data-step="2">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">솔라고CC 도착 후 아침 식사</p>
+                            </div>
+                        </div>
+                        <!-- 3. 오전 라운딩 -->
+                        <div class="timeline-item" data-step="3">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">오전 18홀 샷건 방식 진행</p>
+                                <p class="timeline-item-desc">인코스/아웃코스 각각 7개조</p>
+                            </div>
+                        </div>
+                        <!-- 4. 점심 식사 -->
+                        <div class="timeline-item" data-step="4">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">점심 식사</p>
+                                <div class="timeline-item-warn">
+                                    <p>주의!!! 오후 라운딩 [같은 조] 끼리 식사 필수</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 5. 오후 라운딩 -->
+                        <div class="timeline-item" data-step="5">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">오후 18홀 샷건 방식 진행</p>
+                                <p class="timeline-item-desc">인코스/아웃코스 각각 7개조</p>
+                            </div>
+                        </div>
+                        <!-- 6. 파티 -->
+                        <div class="timeline-item" data-step="6">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">라운딩 종료 후 파티</p>
+                                <p class="timeline-item-desc">씻고 짐 챙겨서 모입니다.</p>
+                                <div class="timeline-item-warn">
+                                    <p>주의!! 1,2호차 담당자들은 각 차량 캐디백 차량에 실어두고 파티장으로 ❤️</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 7. 귀가 -->
+                        <div class="timeline-item" data-step="7">
+                            <div class="timeline-item-content">
+                                <p class="timeline-item-title">파티 종료 후 집으로</p>
+                                <p class="timeline-item-desc">출발 예상시간 추후공지</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 뒤로가기 버튼 --><button onclick="goHome()" class="mt-8 w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    처음으로
+                </button>
+            </div>
+
+            <!-- ====================================================== --><!-- 6. 스타크래프트 - 대디 워 페이지 (제거됨) --><!-- ====================================================== -->
+            <!-- 이전에 page-starcraft 가 있던 섹션이 제거되었습니다. -->
+
+            <!-- ====================================================== --><!-- 7. 협찬품 소개 페이지 (새롭게 추가) --><!-- ====================================================== --><div id="page-sponsors" class="page-card w-full hidden page-content">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">협찬품 소개</h2>
+                
+                <!-- 협찬품 목록 (스크롤 가능) -->
+                <div class="max-h-[60vh] overflow-y-auto text-left space-y-2">
+                    <style>
+                        /* 리스트 가독성을 위한 얼룩말 무늬 (Zebra-striping) */
+                        .sponsor-list .sponsor-item:nth-child(even) { background-color: #f3f4f6; } /* bg-gray-100 */
+                        .sponsor-list .sponsor-item:nth-child(odd) { background-color: #ffffff; } /* bg-white */
+                    </style>
+                    <div class="sponsor-list space-y-2">
+                        <!-- 1. 김경호 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">1. 김경호</span><br>
+                                <span class="text-gray-800">파우치 3개</span>
+                            </p>
+                        </div>
+                        <!-- 2. 권순향 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">2. 권순향</span><br>
+                                <span class="text-gray-800">순양주 1세트 (재벌집 막내아들 에디션)</span>
+                            </p>
+                        </div>
+                        <!-- 3. 윤치완 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">3. 윤치완</span><br>
+                                <span class="text-gray-800">골프모자 3개</span>
+                            </p>
+                        </div>
+                        <!-- 4. 양해권 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">4. 양해권</span><br>
+                                <span class="text-gray-800">Qi35 MAX 드라이버</span>
+                            </p>
+                        </div>
+                        <!-- 5. 송민욱 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">5. 송민욱</span><br>
+                                <span class="text-gray-800">공주알밤 4kg 직접 현관문 배달</span>
+                            </p>
+                        </div>
+                        <!-- 6. 강태원 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">6. 강태원</span><br>
+                                <span class="text-gray-800">버버리 볼캡 (모자) 배달안댐!</span>
+                            </p>
+                        </div>
+                        <!-- 7. 백원일 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">7. 백원일</span><br>
+                                <span class="text-gray-800">엄마들이 싫어하는 자질구레 완구거리 장난감일체 / 60도 웻지</span>
+                            </p>
+                        </div>
+                        <!-- 8. 이원균 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">8. 이원균</span><br>
+                                <span class="text-gray-800">스투시 크로스백</span>
+                            </p>
+                        </div>
+                        <!-- 9. 이준석 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">9. 이준석</span><br>
+                                <span class="text-gray-800">브리지스톤 슈퍼 스트레이트 테크놀로지 3피스 골프공</span>
+                            </p>
+                        </div>
+                        <!-- 10. 양해권 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">10. 양해권</span><br>
+                                <span class="text-gray-800">루벨 4종세트 3개</span>
+                            </p>
+                        </div>
+                        <!-- 11. 오상우 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">11. 오상우</span><br>
+                                <span class="text-gray-800">LUBELLE 클린 & 부스트 4종 세트 버블클렌징 클렌징밀크 클렌징패드 토너패드 수분 진정 세트 데일리 클렌징세트 3개</span>
+                            </p>
+                        </div>
+                        <!-- 12. 정현수 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">12. 정현수</span><br>
+                                <span class="text-gray-800">Heb 아르기닌 에너지샷6000 30포 5세트</span>
+                            </p>
+                        </div>
+                        <!-- 13. 김범기 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">13. 김범기</span><br>
+                                <span class="text-gray-800">알로에젤(골프라운딩후 피부진정효과) 참여인원 전부 + 조니워커 블루 1병</span>
+                            </p>
+                        </div>
+                        <!-- 14. 구상진 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">14. 구상진</span><br>
+                                <span class="text-gray-800">경옥고4박스</span>
+                            </p>
+                        </div>
+                        <!-- 15. 안성훈 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">15. 안성훈</span><br>
+                                <span class="text-gray-800">남자한테 참 좋은데 설명할 방법이 없는 그것 4곽</span>
+                            </p>
+                        </div>
+                        <!-- 16. 도정욱 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">16. 도정욱</span><br>
+                                <span class="text-gray-800">캐나다 록키산맥 빙하꿀 1kgx3ea</span>
+                            </p>
+                        </div>
+                        <!-- 17. 김남진 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">17. 김남진</span><br>
+                                <span class="text-gray-800">레드와인 1병</span>
+                            </p>
+                        </div>
+                        <!-- 18. 김광수 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">18. 김광수</span><br>
+                                <span class="text-gray-800">발렌타인 30년</span>
+                            </p>
+                        </div>
+                        <!-- 19. 나종운 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">19. 나종운</span><br>
+                                <span class="text-gray-800">여명808</span>
+                            </p>
+                        </div>
+                        <!-- 20. 김지효 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">20. 김지효</span><br>
+                                <span class="text-gray-800">닷사이 조던 that병</span>
+                            </p>
+                        </div>
+                        <!-- 21. 홍제민 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">21. 홍제민</span><br>
+                                <span class="text-gray-800">백화점상품권15만</span>
+                            </p>
+                        </div>
+                        <!-- 22. 전슬기 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">22. 전슬기</span><br>
+                                <span class="text-gray-800">골프파우치</span>
+                            </p>
+                        </div>
+                        <!-- 23. 김주환 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">23. 김주환</span><br>
+                                <span class="text-gray-800">레드와인 1병, 녹용 한박스</span>
+                            </p>
+                        </div>
+                        <!-- 24. 김지훈 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">24. 김지훈</span><br>
+                                <span class="text-gray-800">글렌모렌지 1병</span>
+                            </p>
+                        </div>
+                        <!-- 25. 공준하 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">25. 공준하</span><br>
+                                <span class="text-gray-800">워터픽 1개</span>
+                            </p>
+                        </div>
+                        <!-- 26. 박내춘 -->
+                        <div class="sponsor-item p-3 rounded-lg">
+                            <p class="text-base">
+                                <span class="font-semibold text-indigo-700">26. 박내춘</span><br>
+                                <span class="text-gray-800">sk 10상품권</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 뒤로가기 버튼 --><button onclick="goHome()" class="mt-8 w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    처음으로
+                </button>
+            </div>
+
+            <!-- ====================================================== --><!-- 8. 운영진 연락처 페이지 (내용 업데이트) --><!-- ====================================================== --><div id="page-contacts" class="page-card w-full hidden page-content">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 text-center">📞 운영진 연락처</h2>
+                
+                <!-- 연락처 목록 -->
+                <div class="space-y-3">
+                    <!-- 양회장 -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">양회장</p>
+                            <p class="text-gray-600">010-8551-4563</p>
+                        </div>
+                        <a href="tel:010-8551-4563" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            전화
+                        </a>
+                    </div>
+                    <!-- 효운장 -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">효운장</p>
+                            <p class="text-gray-600">010-8250-7558</p>
+                        </div>
+                        <a href="tel:010-8250-7558" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            전화
+                        </a>
+                    </div>
+                    <!-- 차운장 -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">차운장</p>
+                            <p class="text-gray-600">010-4491-5246</p>
+                        </div>
+                        <a href="tel:010-4491-5246" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            전화
+                        </a>
+                    </div>
+                    <!-- 규운장 -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">규운장</p>
+                            <p class="text-gray-600">010-5149-3388</p>
+                        </div>
+                        <a href="tel:010-5149-3388" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            전화
+                        </a>
+                    </div>
+                    <!-- 서콩총 -->
+                    <div class="p-4 bg-white rounded-lg shadow-sm border border-gray-200 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-lg text-gray-800">서콩총</p>
+                            <p class="text-gray-600">010-9508-1176</p>
+                        </div>
+                        <a href="tel:010-9508-1176" class="bg-green-500 hover:bg-green-600 text-white font-bold py-2 px-4 rounded-lg transition duration-200">
+                            전화
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 뒤로가기 버튼 --><button onclick="goHome()" class="mt-8 w-full bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    처음으로
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ====================================================== --><!-- JavaScript (페이지 전환 로직) --><!-- ====================================================== --><script>
+        // 모든 페이지 콘텐츠와 홈 메뉴를 선택합니다. (새로 추가된 페이지 포함)
+        const pages = document.querySelectorAll('.page-content');
+        const homeMenu = document.getElementById('home-menu');
+
+        /**
+         * 특정 ID의 페이지만 보여주는 함수
+         * @param {string} pageId - 보여줄 페이지의 ID
+         */
+        function showPage(pageId) {
+            // 1. 홈 메뉴를 숨깁니다.
+            homeMenu.classList.add('hidden');
+            
+            // 2. 모든 페이지를 일단 숨깁니다.
+            pages.forEach(function(page) {
+                page.classList.add('hidden');
+            });
+
+            // 3. 요청된 ID의 페이지만 보여줍니다.
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * 홈 메뉴로 돌아가는 함수
+         */
+        function goHome() {
+            // 1. 모든 페이지를 숨깁니다.
+            pages.forEach(function(page) {
+                page.classList.add('hidden');
+            });
+
+            // 2. 홈 메뉴를 다시 보여줍니다.
+            homeMenu.classList.remove('hidden');
+        }
+    </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
